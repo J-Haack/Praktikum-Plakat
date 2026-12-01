@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willkommen</title>
+<style>
+  :root {
+    --bg: #e3e9ec; --ink: #12222b; --card: #ffffff;
+    --teal: #1f6f78; --rust: #a8442a; --navy: #243b55; --focus: #f2b705;
+    --panel: rgba(255,255,255,.93);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1a20; --ink: #e6edf0; --card: #1a2a33; --panel: rgba(15,26,32,.93); }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 16px; color: var(--ink);
+    font: 18px/1.5 system-ui, "Segoe UI", sans-serif;
+    /* Logo unten: Datei bilder/logo.png (Logo der ITK Harburg), voll sichtbar */
+    background: var(--bg) url("bilder/logo.png") no-repeat center bottom 24px / min(60vw, 300px);
+    padding-bottom: 200px;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 28px 20px 40px; }
+  h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 8px; }
+  p.lead { margin: 0 0 28px; max-width: 34ch; }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .choices { display: grid; gap: 14px; }
+  .choice {
+    display: block; padding: 26px 22px; border-radius: 6px; color: #fff;
+    text-decoration: none; font-weight: 700; font-size: 1.35rem;
+  }
+  .choice small { display: block; font-weight: 400; font-size: 1rem; opacity: .9; margin-top: 4px; }
+  .c1 { background: var(--teal); }
+  .c2 { background: var(--navy); }
+  .c3 { background: var(--rust); }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--focus); outline-offset: 2px;
+  }
+
+  .back { display: inline-block; margin-bottom: 20px; color: var(--ink); }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .gallery a { display: block; aspect-ratio: 1; background: var(--card); border-radius: 4px; overflow: hidden; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  form { display: grid; gap: 16px; }
+  label { display: grid; gap: 6px; font-weight: 600; }
+  input[type=text], input[type=email], textarea {
+    font: inherit; padding: 12px; border: 2px solid #8a9aa3; border-radius: 4px;
+    background: var(--card); color: var(--ink); width: 100%;
+  }
+  textarea { min-height: 150px; resize: vertical; }
+  .check { display: flex; gap: 10px; font-weight: 400; align-items: flex-start; }
+  .check input { margin-top: 6px; }
+  .hp { position: absolute; left: -9999px; }
+  button {
+    font: inherit; font-weight: 700; padding: 16px; border: 0; border-radius: 4px;
+    background: var(--rust); color: #fff; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <section class="view" id="start">
+    <h1>Was möchtest du sehen?</h1>
+    <p class="lead">Wähle eine Option aus.</p>
+    <div class="choices">
+      <a class="choice c1" href="#galerie">Bildergalerie<small>Fotos ansehen</small></a>
+      <a class="choice c2" href="https://itk-harburg.de">Zur Website<small>itk-harburg.de</small></a>
+      <a class="choice c3" href="#kontakt">Kontakt<small>Ansprechpartner</small></a>
+    </div>
+  </section>
+
+  <section class="view" id="galerie">
+    <a class="back" href="#start">Zurück zur Auswahl</a>
+    <h1>Bildergalerie</h1>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section class="view" id="kontakt">
+    <a class="back" href="#start">Zurück zur Auswahl</a>
+    <h1>Kontakt</h1>
+    <!-- TODO: Hier eintragen, an wen man sich wenden soll. -->
+    <p>Hier steht bald, an wen du dich wenden kannst.</p>
+    <p>
+      Name: <em>wird noch ergänzt</em><br>
+      E-Mail: <em>wird noch ergänzt</em><br>
+      Telefon: <em>wird noch ergänzt</em>
+    </p>
+  </section>
+
+</main>
+
+<script>
+  // Bilder hier eintragen: Dateien in den Ordner "bilder" legen.
+  var bilder = ["bild1.jpg", "bild2.jpg", "bild3.jpg", "bild4.jpg", "bild5.jpg", "bild6.jpg"];
+
+  var galerie = document.getElementById("gallery");
+  bilder.forEach(function (datei, i) {
+    var a = document.createElement("a");
+    a.href = "bilder/" + datei;
+    var img = document.createElement("img");
+    img.src = "bilder/" + datei;
+    img.alt = "Bild " + (i + 1);
+    img.loading = "lazy";
+    a.appendChild(img);
+    galerie.appendChild(a);
+  });
+
+  function zeigeAnsicht() {
+    var id = location.hash.replace("#", "");
+    if (id !== "galerie" && id !== "kontakt") id = "start";
+    document.querySelectorAll(".view").forEach(function (v) {
+      v.classList.toggle("active", v.id === id);
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", zeigeAnsicht);
+  zeigeAnsicht();
+</script>
+</body>
+</html>
